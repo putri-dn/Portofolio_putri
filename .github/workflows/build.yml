@@ -12,29 +12,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-
-      - name: Show Flutter version
-        run: flutter --version
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build web
-        run: flutter build web --release
-
-      - name: Build Android APK
-        run: flutter build apk --release
-
-      - name: Upload build outputs
-        uses: actions/upload-artifact@v4
+      - name: Generate Gradle wrapper
+        run: |
+          cd android
+          gradle wrapper --gradle-version 9.3.1
+      - run: flutter pub get
+      - run: flutter build web --release
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
         with:
           name: portofolio-putri-builds
           path: |
